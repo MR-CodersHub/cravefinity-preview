@@ -1,0 +1,390 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Cravefinity — global foundation
+   Cocoa · plum · warm cream. Editorial serif + quiet modern sans.
+   Shared tokens are intentionally prefixed with --cf- to avoid collisions.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --cf-cocoa-950: #21130e;
+  --cf-cocoa-900: #2c1a13;
+  --cf-nav-chocolate: #392319;
+  --cf-cocoa: #382219;
+  --cf-cocoa-700: #4b2e22;
+  --cf-cocoa-600: #5f3e30;
+  --cf-cocoa-500: #7d5a49;
+  --cf-cream: #f8f0e7;
+  --cf-cream-50: #fdfaf6;
+  --cf-cream-100: #fbf6f0;
+  --cf-cream-200: #f2e8dc;
+  --cf-cream-300: #e9dacb;
+  --cf-cream-400: #d9c5b2;
+  --cf-plum: #753c56;
+  --cf-plum-700: #603048;
+  --cf-plum-600: #854961;
+  --cf-plum-500: #975b74;
+  --cf-plum-300: #cda0b2;
+  --cf-plum-200: #e6ccd7;
+  --cf-plum-100: #f4e9ee;
+  --cf-rose: #d9a79e;
+  --cf-rose-soft: #f0d9d3;
+  --cf-gold: #c39a63;
+  --cf-gold-soft: #ead8bd;
+  --cf-sage: #9ba98d;
+  --cf-sage-soft: #e3e8db;
+  --cf-paper: #fffdfa;
+  --cf-ink: #2e1c15;
+  --cf-ink-soft: #5f4a3f;
+  --cf-muted: #7f6a5e;
+  --cf-line: rgba(56, 34, 25, 0.13);
+  --cf-line-strong: rgba(56, 34, 25, 0.24);
+  --cf-success: #4e6b4f;
+  --cf-success-bg: #edf3ea;
+  --cf-warning: #8a6328;
+  --cf-warning-bg: #fbf1df;
+  --cf-danger: #9c3f33;
+  --cf-danger-bg: #fbece8;
+  --cf-font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --cf-font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cf-radius-xs: 10px;
+  --cf-radius-sm: 14px;
+  --cf-radius-md: 20px;
+  --cf-radius-lg: 28px;
+  --cf-radius-xl: 36px;
+  --cf-shadow-soft: 0 18px 50px -28px rgba(46, 27, 20, 0.32);
+  --cf-shadow-lift: 0 30px 70px -36px rgba(46, 27, 20, 0.48);
+  --cf-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --cf-ease-spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --cf-header-h: 78px;
+  --cf-container: 1260px;
+  --cf-gutter: clamp(1.15rem, 4.5vw, 3.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--cf-header-h) + 1rem);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--cf-ink);
+  background: var(--cf-cream);
+  font-family: var(--cf-font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--cf-font-display);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  font-variation-settings: "SOFT" 40, "WONK" 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--cf-plum);
+  color: var(--cf-cream-50);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--cf-plum);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Warm, visible focus for dark surfaces */
+.cf-on-dark :focus-visible,
+.cf-on-dark:focus-visible {
+  outline-color: var(--cf-gold-soft);
+}
+
+/* ── Shared utilities ───────────────────────────────────────────────────── */
+
+.cf-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.cf-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.8rem 1.15rem;
+  border-radius: 999px;
+  background: var(--cf-cocoa);
+  color: var(--cf-cream-50);
+  font-weight: 700;
+  font-size: 0.875rem;
+  box-shadow: var(--cf-shadow-lift);
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--cf-ease);
+}
+
+.cf-skip-link:focus {
+  transform: translateY(0);
+}
+
+.cf-container {
+  width: 100%;
+  max-width: var(--cf-container);
+  margin-inline: auto;
+  padding-inline: var(--cf-gutter);
+}
+
+.cf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--cf-font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cf-plum);
+}
+
+.cf-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.cf-serif-italic {
+  font-family: var(--cf-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 80, "WONK" 1;
+}
+
+.cf-button {
+  --btn-bg: var(--cf-plum);
+  --btn-fg: var(--cf-cream-50);
+  --btn-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--cf-font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    transform 0.25s var(--cf-ease),
+    background-color 0.25s var(--cf-ease),
+    color 0.25s var(--cf-ease),
+    border-color 0.25s var(--cf-ease),
+    box-shadow 0.25s var(--cf-ease);
+}
+
+.cf-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.cf-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.cf-button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.cf-button svg {
+  flex: none;
+  transition: transform 0.25s var(--cf-ease);
+}
+
+.cf-button:hover:not(:disabled) svg.cf-arrow {
+  transform: translateX(3px);
+}
+
+.cf-button--primary {
+  --btn-bg: var(--cf-nav-chocolate);
+  --btn-fg: #fffaf6;
+  box-shadow: 0 14px 30px -18px rgba(57, 35, 25, 0.55);
+}
+
+.cf-button--primary:hover:not(:disabled) {
+  --btn-bg: var(--cf-cocoa-700);
+  box-shadow: 0 20px 34px -18px rgba(57, 35, 25, 0.65);
+}
+
+.cf-button--cocoa {
+  --btn-bg: var(--cf-cocoa);
+  --btn-fg: var(--cf-cream-50);
+}
+
+.cf-button--cocoa:hover:not(:disabled) {
+  --btn-bg: var(--cf-cocoa-900);
+}
+
+.cf-button--outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--cf-cocoa);
+  --btn-border: var(--cf-line-strong);
+}
+
+.cf-button--outline:hover:not(:disabled) {
+  --btn-bg: var(--cf-cream-50);
+  --btn-border: var(--cf-cocoa);
+}
+
+.cf-button--cream {
+  --btn-bg: var(--cf-cream-50);
+  --btn-fg: var(--cf-cocoa);
+  box-shadow: 0 14px 30px -18px rgba(33, 19, 14, 0.55);
+}
+
+.cf-button--cream:hover:not(:disabled) {
+  --btn-bg: #fff;
+}
+
+.cf-button--sm {
+  min-height: 42px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.8rem;
+}
+
+.cf-button--lg {
+  min-height: 56px;
+  padding: 1rem 1.8rem;
+  font-size: 0.92rem;
+}
+
+.cf-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--cf-cocoa);
+  transition:
+    background-color 0.2s var(--cf-ease),
+    border-color 0.2s var(--cf-ease),
+    transform 0.2s var(--cf-ease);
+}
+
+.cf-icon-button:hover {
+  background: rgba(56, 34, 25, 0.06);
+}
+
+/* Fine grain overlay — adds a paper warmth without lowering readability */
+.cf-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.cf-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
