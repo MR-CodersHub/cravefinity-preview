@@ -56,12 +56,12 @@
  .cf-premium-hero { margin-top:.4rem; padding:1.45rem 0 1.9rem; }
  .cf-premium-hero .cf-premium-hero__eyebrow { font-size:.64rem; letter-spacing:.10em; gap:.45rem; }
  .cf-premium-hero .cf-premium-hero__eyebrow span { width:17px; }
- .cf-premium-hero .cf-premium-hero__stage { height:clamp(230px,67vw,385px); margin-top:.65rem; }
- .cf-premium-hero .cf-premium-hero__title,.cf-premium-hero .cf-premium-hero__front { font-size:clamp(4.0rem,18.3vw,8.3rem); letter-spacing:-.085em; transform:translateX(-50%) scaleX(.82); }
- .cf-premium-hero .cf-premium-hero__front { -webkit-text-stroke:.65px rgba(252,246,237,.45); }
+ .cf-premium-hero .cf-premium-hero__stage { height:clamp(220px,56vw,340px); margin-top:.65rem; }
+ .cf-premium-hero .cf-premium-hero__title,.cf-premium-hero .cf-premium-hero__front { font-size:clamp(5.6rem,28vw,12rem); letter-spacing:-.075em; transform:translateX(-50%) scaleX(.66); }
+ .cf-premium-hero .cf-premium-hero__front { -webkit-text-stroke:1.25px rgba(252,246,237,.8); clip-path:inset(45% 0 0 0); }
  .cf-premium-hero .cf-premium-hero__title { animation:none; }
- .cf-premium-hero .cf-premium-hero__art { width:min(95vw,600px); top:clamp(40px,11vw,78px); }
- .cf-premium-hero .cf-premium-hero__art img { max-height:clamp(190px,54vw,330px); }
+ .cf-premium-hero .cf-premium-hero__art { width:min(94vw,600px); top:clamp(18px,5vw,42px); }
+ .cf-premium-hero .cf-premium-hero__art img { max-height:clamp(195px,50vw,310px); }
  .cf-premium-hero .cf-premium-hero__image-note { right:9%; bottom:0; font-size:.52rem; }
  .cf-premium-hero .cf-premium-hero__details { display:grid; justify-items:center; gap:1rem; text-align:center; padding:.2rem 0 .5rem; }
  .cf-premium-hero .cf-premium-hero__copy h2 { font-size:clamp(1.65rem,6.3vw,2.6rem); }
@@ -70,7 +70,7 @@
  .cf-premium-hero .cf-premium-hero__button { min-height:49px; padding:.7rem .65rem; font-size:.77rem; }
  .cf-premium-hero .cf-premium-hero__preview { display:none; }
 }
-@media(max-width:350px){.cf-premium-hero .cf-premium-hero__button{font-size:.7rem;gap:.3rem}.cf-premium-hero .cf-premium-hero__title,.cf-premium-hero .cf-premium-hero__front{font-size:3.55rem}}
+@media(max-width:350px){.cf-premium-hero .cf-premium-hero__button{font-size:.7rem;gap:.3rem}.cf-premium-hero .cf-premium-hero__title,.cf-premium-hero .cf-premium-hero__front{font-size:4.8rem}}
 @media(prefers-reduced-motion:reduce){.cf-premium-hero *, .cf-premium-hero *::before,.cf-premium-hero *::after { animation:none!important;transition:none!important; }.cf-premium-hero .cf-premium-hero__art { transform:translateX(-50%); }}
 
 /* Mobile homepage only: brand elements become part of the hero, not a separate navbar. */
